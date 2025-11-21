@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "projects": {
+    "frontend-municipio": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/frontend-municipio",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": [
+              "src/polyfills.ts"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "scripts": []
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "frontend-municipio:build"
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "frontend-municipio",
+  "cli": {
+    "analytics": "edbb8cd4-a0a6-4cbe-8ab5-80a44292d500"
+  }
+}

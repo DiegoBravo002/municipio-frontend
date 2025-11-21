@@ -1,0 +1,22 @@
+<h2>Mis solicitudes</h2>
+<table *ngIf="solicitudes.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Categoría</th>
+      <th>Estado</th>
+      <th>Fecha creación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of solicitudes">
+      <td>{{ s.id_solicitud }}</td>
+      <td>{{ s.titulo }}</td>
+      <td>{{ s.categoria_nombre }}</td>
+      <td>{{ s.estado }}</td>
+      <td>{{ s.fecha_creacion | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="solicitudes.length === 0">No tienes solicitudes registradas.</p>

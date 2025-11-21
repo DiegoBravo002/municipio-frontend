@@ -1,0 +1,39 @@
+<h2>Panel de solicitudes (Admin)</h2>
+<table *ngIf="solicitudes.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Ciudadano</th>
+      <th>Título</th>
+      <th>Categoría</th>
+      <th>Estado</th>
+      <th>Responsable</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of solicitudes">
+      <td>{{ s.id_solicitud }}</td>
+      <td>{{ s.ciudadano_nombre }} {{ s.ciudadano_apellido }}</td>
+      <td>{{ s.titulo }}</td>
+      <td>{{ s.categoria_nombre }}</td>
+      <td>{{ s.estado }}</td>
+      <td>{{ s.responsable_nombre || 'Sin asignar' }}</td>
+      <td>
+        <div>
+          <select [(ngModel)]="nuevoEstado">
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="EN_PROCESO">En proceso</option>
+            <option value="FINALIZADO">Finalizado</option>
+          </select>
+          <button (click)="cambiarEstado(s.id_solicitud)">Cambiar estado</button>
+        </div>
+        <div>
+          <input type="number" [(ngModel)]="idResponsable" placeholder="ID responsable">
+          <button (click)="asignarResponsable(s.id_solicitud)">Asignar responsable</button>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="solicitudes.length === 0">No hay solicitudes registradas.</p>

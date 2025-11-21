@@ -1,0 +1,12 @@
+<header>
+  <h1>Municipio de Santa Clara - Gestión de Solicitudes</h1>
+  <nav *ngIf="authService.isLoggedIn()">
+    <a routerLink="/mis-solicitudes" *ngIf="authService.getRol() === 'CIUDADANO'">Mis solicitudes</a>
+    <a routerLink="/nueva-solicitud" *ngIf="authService.getRol() === 'CIUDADANO'">Nueva solicitud</a>
+    <a routerLink="/admin/solicitudes" *ngIf="authService.getRol() === 'ADMIN'">Panel admin</a>
+    <a (click)="logout()" style="cursor:pointer">Cerrar sesión</a>
+  </nav>
+</header>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

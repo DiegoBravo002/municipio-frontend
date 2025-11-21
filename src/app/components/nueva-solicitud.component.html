@@ -1,0 +1,78 @@
+<h2>Nueva solicitud</h2>
+
+<form #formSolicitud="ngForm" (ngSubmit)="onSubmit(formSolicitud)">
+  <div>
+    <label>Título:</label>
+    <input
+      [(ngModel)]="titulo"
+      name="titulo"
+      required
+      #tituloCtrl="ngModel"
+    />
+    <small *ngIf="formSolicitud.submitted && tituloCtrl.invalid" class="error">
+      Falta título
+    </small>
+  </div>
+
+  <div>
+    <label>Descripción:</label>
+    <textarea
+      [(ngModel)]="descripcion"
+      name="descripcion"
+      required
+      #descripcionCtrl="ngModel"
+    ></textarea>
+    <small *ngIf="formSolicitud.submitted && descripcionCtrl.invalid" class="error">
+      Falta descripción
+    </small>
+  </div>
+
+  <div>
+    <label>Dirección:</label>
+    <input
+      [(ngModel)]="direccion"
+      name="direccion"
+      required
+      #direccionCtrl="ngModel"
+    />
+    <small *ngIf="formSolicitud.submitted && direccionCtrl.invalid" class="error">
+      Falta dirección
+    </small>
+  </div>
+
+  <div>
+    <label>Categoría (id):</label>
+    <input
+      type="number"
+      [(ngModel)]="idCategoria"
+      name="idCategoria"
+      required
+      min="1"
+      #categoriaCtrl="ngModel"
+    />
+    <small *ngIf="formSolicitud.submitted && categoriaCtrl.invalid" class="error">
+      Falta categoría válida
+    </small>
+  </div>
+
+  <!-- RECUADRO EXPLICATIVO DE CATEGORÍAS -->
+  <div class="categoria-info">
+    <strong>Referencia de categorías:</strong>
+    <ul>
+      <li>1 → Calles y baches</li>
+      <li>2 → Luminarias públicas</li>
+      <li>3 → Basura y recolección</li>
+      <li>4 → Parques y áreas verdes</li>
+    </ul>
+  </div>
+
+  <!-- Lista de errores en pantalla (además del alert) -->
+  <div *ngIf="errores.length > 0" class="error-box">
+    <p><strong>Por favor corrige:</strong></p>
+    <ul>
+      <li *ngFor="let e of errores">{{ e }}</li>
+    </ul>
+  </div>
+
+  <button type="submit">Enviar solicitud</button>
+</form>
